@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Certification Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="dashboardTitle">Certification Dashboard</h1>
+      <p id="welcomeText" class="muted">Manage your certifications.</p>
+    </div>
+    <nav class="nav-actions">
+      <button id="themeToggle" class="button secondary" type="button">Dark Mode</button>
+      <button id="logoutButton" class="button danger" type="button">Logout</button>
+    </nav>
+  </header>
+
+  <main class="dashboard">
+    <section class="dashboard-banner">
+      <div>
+        <p class="eyebrow">Renewal Workspace</p>
+        <h2 id="workspaceHeading">Stay ahead of every certification deadline.</h2>
+      </div>
+      <div class="banner-chip" id="roleChip">User</div>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total Certifications</span>
+        <strong id="totalCertifications">0</strong>
+      </article>
+      <article id="totalUsersCard" class="stat-card admin-only hidden">
+        <span>Total Users</span>
+        <strong id="totalUsers">0</strong>
+      </article>
+      <article class="stat-card warning">
+        <span>Expiring Soon</span>
+        <strong id="expiringSoon">0</strong>
+      </article>
+      <article class="stat-card danger-border">
+        <span>Expired</span>
+        <strong id="expiredCertifications">0</strong>
+      </article>
+    </section>
+
+    <section id="adminOverview" class="admin-overview hidden">
+      <article class="admin-command-card">
+        <p class="eyebrow">Admin Command Center</p>
+        <h2>Monitor users, records, and renewal risk.</h2>
+        <p class="muted">Review every certification, open stored files for verification, delete invalid records, and manage user accounts.</p>
+      </article>
+      <article class="panel">
+        <div class="section-header">
+          <div>
+            <h2>Renewal Watchlist</h2>
+            <p class="muted">Certifications that are expired or close to expiry.</p>
+          </div>
+        </div>
+        <div id="renewalWatchlist" class="compact-list"></div>
+      </article>
+    </section>
+
+    <section id="userOverview" class="user-overview">
+      <article class="panel user-focus-card">
+        <p class="eyebrow">User Renewal Center</p>
+        <h2>Your certification workspace</h2>
+        <p class="muted">Add certificates, upload proof files, and watch renewal deadlines before they become urgent.</p>
+      </article>
+      <article class="panel">
+        <h2>Personal Alerts</h2>
+        <div id="userAlerts" class="compact-list"></div>
+      </article>
+    </section>
+
+    <section id="mainWorkspace" class="layout">
+      <aside id="formPanel" class="panel">
+        <h2 id="formTitle">Add Certification</h2>
+        <form id="certificationForm">
+          <input type="hidden" name="id">
+
+          <label for="certName">Certification Name</label>
+          <input id="certName" name="name" type="text" placeholder="AWS Cloud Practitioner" required>
+
+          <label for="certOrganization">Organization</label>
+          <input id="certOrganization" name="organization" type="text" placeholder="Amazon Web Services" required>
+
+          <label for="issueDate">Issue Date</label>
+          <input id="issueDate" name="issue_date" type="date" required>
+
+          <label for="expiryDate">Expiry Date</label>
+          <input id="expiryDate" name="expiry_date" type="date" required>
+
+          <label for="certificateFile">Certificate File</label>
+          <input id="certificateFile" name="certificate_file" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp">
+          <p class="small-text">Upload PDF or image certificate files up to 5 MB.</p>
+
+          <div class="form-actions">
+            <button class="button primary" type="submit">Save</button>
+            <button id="cancelEditButton" class="button secondary hidden" type="button">Cancel</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="panel">
+        <div class="section-header list-heading">
+          <div>
+            <h2 id="certPanelTitle">My Certifications</h2>
+            <p id="certPanelSubtitle" class="muted">Search, filter, open files, edit records, or delete old certifications.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input id="searchInput" type="search" placeholder="Search by name or organization">
+          <select id="statusFilter">
+            <option value="all">All statuses</option>
+            <option value="valid">Valid</option>
+            <option value="expiring-soon">Expiring Soon</option>
+            <option value="expired">Expired</option>
+          </select>
+        </div>
+        <div id="certificationList" class="card-list"></div>
+      </section>
+    </section>
+
+    <section id="adminSection" class="panel hidden">
+      <div class="section-header">
+        <div>
+          <h2>Admin Panel</h2>
+          <p class="muted">View users and monitor every certification in the system.</p>
+        </div>
+      </div>
+      <div id="userList" class="card-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="script.js"></script>
+</body>
+</html>
